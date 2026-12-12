@@ -16,4 +16,4 @@ target_include_directories(slic PRIVATE src)
 # SYSTEM: silences the warnings of the third-party stb headers
 target_include_directories(slic SYSTEM PRIVATE third_party)
 target_link_libraries(slic PRIVATE OpenMP::OpenMP_CXX)
-target_compile_options(slic PRIVATE -O3 -g -Wall -Wextra -fno-omit-frame-pointer)
+target_compile_options(slic PRIVATE -O3 -g -Wall -Wextra -fno-omit-frame-pointer -fno-math-errno)

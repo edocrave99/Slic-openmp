@@ -41,9 +41,15 @@ int main(int argc, char** argv) {
     SlicResult res = slicSequential(lab, p);
     const double tSlic = std::chrono::duration<double>(Clock::now() - t0).count();
 
-    std::printf("Superpixel: %d\n", res.numClusters);
-    std::printf("Tempi [s]: conversione Lab %.4f | SLIC totale %.4f (init %.4f, assegnamento %.4f, update %.4f)\n",
-                tLab, tSlic, res.t.init_s, res.t.assign_s, res.t.update_s);
+    std::printf("Passo griglia S=%d, superpixel: %d\n", res.S, res.numClusters);
+    std::printf("Residuo E per iterazione:");
+    for (double e : res.residual) std::printf(" %.1f", e);
+    std::printf("\n");
+    std::printf("Tempi [s]: conversione Lab %.4f | SLIC totale %.4f (init %.4f, assegnamento %.4f, update %.4f, connettivita' %.4f)\n",
+                tLab, tSlic, res.t.init_s, res.t.assign_s, res.t.update_s, res.t.connectivity_s);
+    const ConnectivityStats cs = connectivityStats(res); // not timed
+    std::printf("Componenti connesse: %d, etichette usate: %d%s\n", cs.components, cs.labelsUsed,
+                cs.components == cs.labelsUsed ? " (tutti i superpixel sono connessi)" : " (ci sono superpixel non connessi)");
     std::printf("Checksum etichette: %016llx\n", static_cast<unsigned long long>(labelsChecksum(res)));
 
     // Outputs (not part of the timed region)
