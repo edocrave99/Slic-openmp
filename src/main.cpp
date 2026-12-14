@@ -2,7 +2,8 @@
 // main.cpp  -  PROGRAMMA PRINCIPALE
 //
 // Legge gli argomenti da riga di comando, carica un'immagine, esegue SLIC,
-// stampa tempi e statistiche e salva due immagini di controllo.
+// stampa tempi e statistiche e, a richiesta, mostra i risultati in una finestra
+// (--show) oppure li salva su file (--save).
 // ============================================================================
 
 // stb_image.h è una libreria "single header" per leggere immagini (JPG, PNG, ...).
@@ -20,46 +21,117 @@
 #include <cstdio>
 // atoi e atof: convertono stringhe in numeri.
 #include <cstdlib>
-// std::string per costruire i nomi dei file di uscita.
+// std::ifstream: serve solo per controllare se un file esiste.
+#include <fstream>
+// std::string per percorsi e opzioni.
 #include <string>
-// std::vector per i buffer delle immagini di uscita.
+// std::vector per i buffer delle immagini e per la lista degli argomenti.
 #include <vector>
 
 // La nostra interfaccia SLIC.
 #include "slic.hpp"
+// Il visualizzatore a finestra.
+#include "viewer.hpp"
+
+// Funzioni di supporto private a questo file.
+namespace {
+
+// Vero se il file esiste e si può aprire in lettura.
+bool fileExists(const std::string& path) {
+    std::ifstream f(path);
+    return f.good();
+}
+
+// Trova il file dell'immagine: prima come è stato scritto; se non esiste, lo cerca
+// nella cartella "images" del progetto (il suo percorso è inserito da CMake in SLIC_IMAGE_DIR).
+// Così basta scrivere "foto.jpg" invece del percorso completo.
+std::string resolveImagePath(const std::string& arg) {
+    // 1) il percorso così com'è (assoluto, oppure relativo alla cartella di lavoro).
+    if (fileExists(arg)) return arg;
+#ifdef SLIC_IMAGE_DIR
+    // 2) lo stesso nome dentro la cartella images del progetto.
+    const std::string inProject = std::string(SLIC_IMAGE_DIR) + "/" + arg;
+    if (fileExists(inProject)) return inProject;
+#endif
+    // Non trovato: restituisce l'argomento originale, e sarà il caricamento a segnalare l'errore.
+    return arg;
+}
+
+// Stampa come si usa il programma.
+void printUsage(const char* prog) {
+    std::fprintf(stderr,
+                 "Uso: %s <immagine> [K=1000] [m=10] [iterazioni=10] [--show] [--save <prefisso>]\n"
+                 "  <immagine>       percorso del file, oppure solo il nome di un file nella cartella images/ del progetto\n"
+                 "  --show           mostra i risultati in una finestra (tasti 1-3 o frecce per cambiare immagine, Esc per chiudere)\n"
+                 "  --save <prefisso> salva i risultati in <prefisso>_boundaries.png e <prefisso>_mean.png\n",
+                 prog);
+}
+
+} // fine del blocco con funzioni private
 
 // Punto d'ingresso del programma. argc = numero di argomenti, argv = i testi degli argomenti
 // (argv[0] è il nome del programma).
 int main(int argc, char** argv) {
-    // Serve almeno il percorso dell'immagine: altrimenti stampa come si usa il programma ed esce.
-    if (argc < 2) {
-        std::fprintf(stderr, "Uso: %s <immagine> [K=1000] [m=10] [iterazioni=10] [prefisso_output=out]\n", argv[0]);
+    // Argomenti "posizionali" (senza --): immagine, K, m, iterazioni, nell'ordine.
+    std::vector<std::string> pos;
+    // Opzioni: mostrare la finestra, e il prefisso per salvare i file (vuoto = non salvare).
+    bool show = false;
+    std::string savePrefix;
+
+    // Scorre gli argomenti, saltando argv[0] (il nome del programma).
+    for (int i = 1; i < argc; ++i) {
+        const std::string a = argv[i];
+        if (a == "--show") {
+            // Opzione senza valore.
+            show = true;
+        } else if (a == "--save") {
+            // Opzione con valore: il testo successivo è il prefisso.
+            if (i + 1 >= argc) {
+                std::fprintf(stderr, "L'opzione --save richiede un prefisso.\n");
+                printUsage(argv[0]);
+                return 1;
+            }
+            savePrefix = argv[++i];
+        } else if (a.rfind("--", 0) == 0) {
+            // Qualsiasi altro argomento che inizia con "--" è un'opzione sconosciuta.
+            std::fprintf(stderr, "Opzione sconosciuta: %s\n", a.c_str());
+            printUsage(argv[0]);
+            return 1;
+        } else {
+            // Argomento posizionale.
+            pos.push_back(a);
+        }
+    }
+    // Serve almeno il percorso dell'immagine; più di quattro argomenti posizionali sono troppi.
+    if (pos.empty() || pos.size() > 4) {
+        printUsage(argv[0]);
         // Un valore di uscita diverso da 0 segnala un errore.
         return 1;
     }
-    // Primo argomento: percorso dell'immagine.
-    const char* path = argv[1];
+
     // Parametri con i valori predefiniti definiti in slic.hpp.
     SlicParams p;
-    // Se presenti, gli argomenti successivi sovrascrivono K, m e il numero di iterazioni.
-    if (argc > 2) p.K = std::atoi(argv[2]);
-    if (argc > 3) p.m = static_cast<float>(std::atof(argv[3]));
-    if (argc > 4) p.iterations = std::atoi(argv[4]);
-    // Prefisso dei file di uscita: quinto argomento, oppure "out" se assente.
-    const std::string prefix = argc > 5 ? argv[5] : "out";
+    // Se presenti, gli argomenti posizionali successivi sovrascrivono K, m e il numero di iterazioni.
+    if (pos.size() > 1) p.K = std::atoi(pos[1].c_str());
+    if (pos.size() > 2) p.m = static_cast<float>(std::atof(pos[2].c_str()));
+    if (pos.size() > 3) p.iterations = std::atoi(pos[3].c_str());
+
+    // Trova il file (come scritto, oppure nella cartella images del progetto).
+    const std::string path = resolveImagePath(pos[0]);
 
     // Carica l'immagine come RGB a 8 bit con 3 canali, qualunque sia il formato del file.
     // w, h = larghezza e altezza; channels = canali originali del file (qui non ci serve).
     int w = 0, h = 0, channels = 0;
     // L'ultimo argomento (3) obbliga stb a restituire sempre 3 canali (R,G,B).
-    uint8_t* data = stbi_load(path, &w, &h, &channels, 3);
+    uint8_t* data = stbi_load(path.c_str(), &w, &h, &channels, 3);
     // Se il caricamento fallisce stb restituisce un puntatore nullo.
     if (!data) {
-        std::fprintf(stderr, "Impossibile leggere %s: %s\n", path, stbi_failure_reason());
+        std::fprintf(stderr, "Impossibile leggere %s: %s\n", path.c_str(), stbi_failure_reason());
         return 1;
     }
     // Riepilogo dei parametri usati.
-    std::printf("Immagine %dx%d (%d pixel), K=%d, m=%.1f, iterazioni=%d\n", w, h, w * h, p.K, p.m, p.iterations);
+    std::printf("Immagine %s (%dx%d, %d pixel), K=%d, m=%.1f, iterazioni=%d\n", path.c_str(), w, h, w * h, p.K, p.m,
+                p.iterations);
 
     // Alias dell'orologio monotono.
     using Clock = std::chrono::steady_clock;
@@ -68,7 +140,7 @@ int main(int argc, char** argv) {
     ImageLab lab = rgbToLab(data, w, h);
     const double tLab = std::chrono::duration<double>(Clock::now() - t0).count();
 
-    // Misura tutto SLIC (senza la conversione e senza la scrittura dei file).
+    // Misura tutto SLIC (senza la conversione e senza la visualizzazione o il salvataggio).
     t0 = Clock::now();
     SlicResult res = slicSequential(lab, p);
     const double tSlic = std::chrono::duration<double>(Clock::now() - t0).count();
@@ -90,15 +162,33 @@ int main(int argc, char** argv) {
     // Checksum delle etichette, in esadecimale a 16 cifre: serve per confrontare le versioni.
     std::printf("Checksum etichette: %016llx\n", static_cast<unsigned long long>(labelsChecksum(res)));
 
-    // Output: non fa parte della regione cronometrata.
-    // Copia l'immagine originale (3 byte per pixel) e vi disegna sopra i confini.
-    std::vector<uint8_t> boundaries(data, data + static_cast<size_t>(3) * w * h);
-    drawBoundaries(boundaries, res);
-    // Salva il PNG con i contorni. L'ultimo argomento è la lunghezza di una riga in byte (w * 3).
-    stbi_write_png((prefix + "_boundaries.png").c_str(), w, h, 3, boundaries.data(), w * 3);
-    // Immagine "a mosaico": ogni superpixel con il suo colore medio.
-    std::vector<uint8_t> mean = meanColorImage(data, res);
-    stbi_write_png((prefix + "_mean.png").c_str(), w, h, 3, mean.data(), w * 3);
+    // Output: costruito solo se serve (finestra o salvataggio) e fuori dalla regione cronometrata.
+    if (show || !savePrefix.empty()) {
+        // Copia l'immagine originale (3 byte per pixel) e vi disegna sopra i confini.
+        std::vector<uint8_t> boundaries(data, data + static_cast<size_t>(3) * w * h);
+        drawBoundaries(boundaries, res);
+        // Immagine "a mosaico": ogni superpixel con il suo colore medio.
+        std::vector<uint8_t> mean = meanColorImage(data, res);
+
+        // Salvataggio su file, solo se è stato chiesto con --save.
+        if (!savePrefix.empty()) {
+            // L'ultimo argomento di stbi_write_png è la lunghezza di una riga in byte (w * 3).
+            stbi_write_png((savePrefix + "_boundaries.png").c_str(), w, h, 3, boundaries.data(), w * 3);
+            stbi_write_png((savePrefix + "_mean.png").c_str(), w, h, 3, mean.data(), w * 3);
+            std::printf("Salvati: %s_boundaries.png e %s_mean.png\n", savePrefix.c_str(), savePrefix.c_str());
+        }
+        // Finestra, solo se è stata chiesta con --show.
+        if (show) {
+            // Le tre immagini tra cui si può scegliere nella finestra.
+            std::vector<ViewImage> views = {
+                {"Immagine originale", data},
+                {"Contorni dei superpixel", boundaries.data()},
+                {"Colori medi dei superpixel", mean.data()},
+            };
+            // Parte mostrando i contorni (indice 1). Il programma resta qui finché la finestra non viene chiusa.
+            showImages(views, w, h, 1);
+        }
+    }
 
     // Libera la memoria allocata da stb per l'immagine.
     stbi_image_free(data);
