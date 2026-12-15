@@ -10,13 +10,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Se non è stato scelto un profilo (Debug/Release), usa Release (ottimizzato).
 if(NOT CMAKE_BUILD_TYPE)
-    set(CMAKE_BUILD_TYPE Release)
+  set(CMAKE_BUILD_TYPE Release)
 endif()
 
 # Su Mac con chip Apple, Homebrew installa le librerie in /opt/homebrew: lo aggiungiamo ai
 # percorsi di ricerca, così CMake trova SDL2 senza altre opzioni.
 if(APPLE AND EXISTS /opt/homebrew)
-    list(APPEND CMAKE_PREFIX_PATH /opt/homebrew)
+  list(APPEND CMAKE_PREFIX_PATH /opt/homebrew)
 endif()
 
 # Cerca OpenMP nel sistema; REQUIRED = errore se non lo trova.
@@ -26,7 +26,7 @@ find_package(OpenMP REQUIRED)
 find_package(SDL2 QUIET)
 
 # Crea l'eseguibile "slic" a partire dai file sorgente .cpp (gli header non vanno elencati).
-add_executable(slic src/main.cpp src/slic.cpp src/viewer.cpp)
+add_executable(slic src/main.cpp src/slic.cpp src/slic_omp.cpp src/viewer.cpp)
 # Cartella in cui il compilatore cerca gli header del progetto (PRIVATE = vale solo per questo eseguibile).
 target_include_directories(slic PRIVATE src)
 # Cartella delle librerie esterne; SYSTEM fa sì che i warning di stb vengano ignorati.
@@ -40,19 +40,19 @@ target_compile_definitions(slic PRIVATE SLIC_IMAGE_DIR="${CMAKE_SOURCE_DIR}/imag
 
 # Visualizzazione a finestra: si abilita solo se SDL2 è stata trovata.
 if(SDL2_FOUND)
-    # Con le versioni recenti di SDL2 esiste il target SDL2::SDL2, che porta con sé include e librerie.
-    if(TARGET SDL2::SDL2)
-        target_link_libraries(slic PRIVATE SDL2::SDL2)
-    else()
-        # Versioni più vecchie: si usano le variabili classiche.
-        target_include_directories(slic PRIVATE ${SDL2_INCLUDE_DIRS})
-        target_link_libraries(slic PRIVATE ${SDL2_LIBRARIES})
-    endif()
-    # Questa definizione fa compilare in viewer.cpp la versione con la finestra.
-    target_compile_definitions(slic PRIVATE SLIC_HAS_VIEWER)
-    message(STATUS "SDL2 trovata: l'opzione --show e' disponibile")
+  # Con le versioni recenti di SDL2 esiste il target SDL2::SDL2, che porta con sé include e librerie.
+  if(TARGET SDL2::SDL2)
+    target_link_libraries(slic PRIVATE SDL2::SDL2)
+  else()
+    # Versioni più vecchie: si usano le variabili classiche.
+    target_include_directories(slic PRIVATE ${SDL2_INCLUDE_DIRS})
+    target_link_libraries(slic PRIVATE ${SDL2_LIBRARIES})
+  endif()
+  # Questa definizione fa compilare in viewer.cpp la versione con la finestra.
+  target_compile_definitions(slic PRIVATE SLIC_HAS_VIEWER)
+  message(STATUS "SDL2 trovata: l'opzione --show e' disponibile")
 else()
-    message(STATUS "SDL2 non trovata: --show non sara' disponibile (brew install sdl2)")
+  message(STATUS "SDL2 non trovata: --show non sara' disponibile (brew install sdl2)")
 endif()
 
 # Opzioni di compilazione:

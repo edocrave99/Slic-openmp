@@ -2,55 +2,27 @@
 // slic.cpp  -  IMPLEMENTAZIONE di SLIC (versione sequenziale)
 //
 // Contiene il codice delle funzioni dichiarate in slic.hpp, più alcune funzioni
-// di supporto che restano private a questo file.
+// di supporto. Questa è la versione SEQUENZIALE di riferimento (baseline): non
+// contiene nessuna direttiva OpenMP. La versione parallela sta in slic_omp.cpp
+// e riusa gli strumenti condivisi di slic_internal.hpp.
 // ============================================================================
 
 // Includiamo la nostra interfaccia: così il compilatore controlla che le definizioni
 // qui sotto corrispondano alle dichiarazioni dell'header.
 #include "slic.hpp"
+// Strumenti condivisi con la versione OpenMP (Centers, conversione Lab, passo della griglia, ...).
+#include "slic_internal.hpp"
 
 // std::max, std::min, std::clamp, std::fill.
 #include <algorithm>
-// std::array: array di dimensione fissa (usato per la tabella della gamma).
-#include <array>
-// Orologi e durate (std::chrono::steady_clock) per misurare i tempi.
-#include <chrono>
-// Funzioni matematiche: sqrt, cbrt, pow, lround, fabs.
+// Funzioni matematiche: sqrt, fabs.
 #include <cmath>
 // std::numeric_limits: per ottenere il valore massimo di un float ("infinito" pratico).
 #include <limits>
 
-// Tutto ciò che sta in questo blocco "senza nome" è visibile SOLO in questo file:
-// sono i dettagli interni, non fanno parte dell'interfaccia pubblica.
+// Funzioni di supporto PRIVATE a questo file: nel blocco "senza nome" sono visibili
+// solo qui dentro e non fanno parte dell'interfaccia.
 namespace {
-
-// Nome più corto per l'orologio monotono: non torna mai indietro, quindi è adatto a misurare durate.
-using Clock = std::chrono::steady_clock;
-
-// Restituisce in secondi (double) il tempo trascorso tra due istanti.
-double seconds(Clock::time_point t0, Clock::time_point t1) {
-    // t1 - t0 è una durata; la convertiamo in secondi come numero in virgola mobile.
-    return std::chrono::duration<double>(t1 - t0).count();
-}
-
-// Centri dei cluster C_k = [l a b x y]. Anche qui layout SoA: cinque array paralleli,
-// il centro k-esimo ha i suoi valori a L[k], a[k], b[k], x[k], y[k].
-struct Centers {
-    // Colore (l, a, b) e posizione (x, y) di ogni centro.
-    std::vector<float> L, a, b, x, y;
-    // Numero di centri = lunghezza di uno qualunque dei vettori.
-    size_t size() const { return L.size(); }
-};
-
-// Funzione f(t) usata nella conversione XYZ -> Lab.
-float labF(float t) {
-    // Soglia (6/29)^3 = 216/24389: sotto di essa la radice cubica ha pendenza troppo ripida.
-    const float eps = 216.0f / 24389.0f;
-    // Coefficiente del tratto lineare usato per i valori piccoli: 24389/27.
-    const float kappa = 24389.0f / 27.0f;
-    // Sopra la soglia: radice cubica. Sotto: tratto lineare (kappa*t + 16) / 116.
-    return t > eps ? std::cbrt(t) : (kappa * t + 16.0f) / 116.0f;
-}
 
 // Gradiente nel punto (x, y): Eq. (2) del paper,
 //   G(x,y) = |I(x+1,y) - I(x-1,y)|^2 + |I(x,y+1) - I(x,y-1)|^2,
@@ -81,49 +53,6 @@ float gradient(const ImageLab& img, int x, int y) {
     }
     // Valore finale del gradiente nel punto.
     return g;
-}
-
-// Algoritmo 1, passi 1-2: crea la griglia regolare di passo S e sposta ogni seme
-// sul pixel di gradiente minimo nell'intorno 3x3.
-Centers initCenters(const ImageLab& img, int S) {
-    // Dimensioni dell'immagine.
-    const int W = img.width, H = img.height;
-    // Contenitore dei centri che costruiremo.
-    Centers c;
-    // Righe della griglia: si parte da S/2 (così la prima cella è centrata) e si va avanti di S.
-    for (int cy = S / 2; cy < H; cy += S) {
-        // Colonne della griglia, con lo stesso criterio.
-        for (int cx = S / 2; cx < W; cx += S) {
-            // (bx, by) è la migliore posizione trovata finora: all'inizio il punto di griglia.
-            int bx = cx, by = cy;
-            // Miglior gradiente trovato: parte dal massimo possibile, così il primo confronto vince.
-            float bestG = std::numeric_limits<float>::max();
-            // Scorre le 3 righe dell'intorno 3x3...
-            for (int dy = -1; dy <= 1; ++dy) {
-                // ...e le 3 colonne.
-                for (int dx = -1; dx <= 1; ++dx) {
-                    // Coordinate del vicino, riportate dentro l'immagine se escono.
-                    const int x = std::clamp(cx + dx, 0, W - 1);
-                    const int y = std::clamp(cy + dy, 0, H - 1);
-                    // Gradiente in quel punto.
-                    const float g = gradient(img, x, y);
-                    // Se è il più basso visto finora, lo ricordiamo insieme alla posizione.
-                    if (g < bestG) { bestG = g; bx = x; by = y; }
-                }
-            }
-            // Indice lineare del pixel scelto come seme.
-            const size_t i = static_cast<size_t>(by) * W + bx;
-            // Il centro prende il colore di quel pixel...
-            c.L.push_back(img.L[i]);
-            c.a.push_back(img.a[i]);
-            c.b.push_back(img.b[i]);
-            // ...e la sua posizione (convertita in float perché i centri si muoveranno di frazioni di pixel).
-            c.x.push_back(static_cast<float>(bx));
-            c.y.push_back(static_cast<float>(by));
-        }
-    }
-    // Restituisce tutti i centri creati.
-    return c;
 }
 
 // Componenti connesse (a 4 vicini) di pixel che hanno la stessa etichetta.
@@ -187,6 +116,54 @@ Components findComponents(const std::vector<int>& labels, int W, int H) {
         }
     }
     // Restituisce la mappa pixel -> componente e le informazioni sulle componenti.
+    return c;
+}
+
+} // fine del blocco privato
+
+// Funzioni condivise con la versione OpenMP (dichiarate in slic_internal.hpp).
+namespace slic_detail {
+
+// Algoritmo 1, passi 1-2: crea la griglia regolare di passo S e sposta ogni seme
+// sul pixel di gradiente minimo nell'intorno 3x3.
+Centers initCenters(const ImageLab& img, int S) {
+    // Dimensioni dell'immagine.
+    const int W = img.width, H = img.height;
+    // Contenitore dei centri che costruiremo.
+    Centers c;
+    // Righe della griglia: si parte da S/2 (così la prima cella è centrata) e si va avanti di S.
+    for (int cy = S / 2; cy < H; cy += S) {
+        // Colonne della griglia, con lo stesso criterio.
+        for (int cx = S / 2; cx < W; cx += S) {
+            // (bx, by) è la migliore posizione trovata finora: all'inizio il punto di griglia.
+            int bx = cx, by = cy;
+            // Miglior gradiente trovato: parte dal massimo possibile, così il primo confronto vince.
+            float bestG = std::numeric_limits<float>::max();
+            // Scorre le 3 righe dell'intorno 3x3...
+            for (int dy = -1; dy <= 1; ++dy) {
+                // ...e le 3 colonne.
+                for (int dx = -1; dx <= 1; ++dx) {
+                    // Coordinate del vicino, riportate dentro l'immagine se escono.
+                    const int x = std::clamp(cx + dx, 0, W - 1);
+                    const int y = std::clamp(cy + dy, 0, H - 1);
+                    // Gradiente in quel punto.
+                    const float g = gradient(img, x, y);
+                    // Se è il più basso visto finora, lo ricordiamo insieme alla posizione.
+                    if (g < bestG) { bestG = g; bx = x; by = y; }
+                }
+            }
+            // Indice lineare del pixel scelto come seme.
+            const size_t i = static_cast<size_t>(by) * W + bx;
+            // Il centro prende il colore di quel pixel...
+            c.L.push_back(img.L[i]);
+            c.a.push_back(img.a[i]);
+            c.b.push_back(img.b[i]);
+            // ...e la sua posizione (convertita in float perché i centri si muoveranno di frazioni di pixel).
+            c.x.push_back(static_cast<float>(bx));
+            c.y.push_back(static_cast<float>(by));
+        }
+    }
+    // Restituisce tutti i centri creati.
     return c;
 }
 
@@ -279,7 +256,10 @@ void enforceConnectivity(std::vector<int>& labels, int W, int H, int nk) {
     }
 }
 
-} // fine del blocco con funzioni private di questo file
+} // fine di slic_detail
+
+// Da qui in poi si possono usare i nomi di slic_detail (Centers, initCenters, Clock, ...) senza prefisso.
+using namespace slic_detail;
 
 // ============================================================================
 // Funzioni pubbliche
@@ -287,17 +267,8 @@ void enforceConnectivity(std::vector<int>& labels, int W, int H, int nk) {
 
 // Conversione sRGB (8 bit) -> CIELab, passando per RGB lineare e XYZ.
 ImageLab rgbToLab(const uint8_t* rgb, int width, int height) {
-    // Tabella di 256 valori: per ogni valore sRGB a 8 bit, il suo valore RGB lineare (senza gamma).
-    // Si calcola una volta sola invece di fare la pow() per ogni pixel.
-    std::array<float, 256> lin{};
-    for (int v = 0; v < 256; ++v) {
-        // Porta il valore 0..255 nell'intervallo 0..1.
-        const float c = static_cast<float>(v) / 255.0f;
-        // Formula sRGB inversa: tratto lineare per i valori piccoli, potenza 2,4 per gli altri.
-        lin[v] = c <= 0.04045f ? c / 12.92f : std::pow((c + 0.055f) / 1.055f, 2.4f);
-    }
-    // Coordinate XYZ del bianco di riferimento D65 (usate per normalizzare prima di f).
-    const float Xn = 0.95047f, Yn = 1.0f, Zn = 1.08883f;
+    // Tabella gamma: valore RGB lineare di ognuno dei 256 valori a 8 bit (calcolata una volta sola).
+    const std::array<float, 256> lin = makeGammaLut();
 
     // Immagine Lab da riempire.
     ImageLab img;
@@ -310,22 +281,10 @@ ImageLab rgbToLab(const uint8_t* rgb, int width, int height) {
     img.a.resize(n);
     img.b.resize(n);
 
-    // Per ogni pixel (conversioni indipendenti tra loro: parallelizzabili in futuro).
+    // Per ogni pixel (conversioni indipendenti tra loro: la versione OpenMP le esegue in parallelo).
     for (size_t i = 0; i < n; ++i) {
         // I canali R,G,B sono alternati in memoria: il pixel i occupa le posizioni 3i, 3i+1, 3i+2.
-        const float r = lin[rgb[3 * i + 0]];
-        const float g = lin[rgb[3 * i + 1]];
-        const float b = lin[rgb[3 * i + 2]];
-        // RGB lineare -> XYZ: moltiplicazione per la matrice sRGB (D65).
-        const float X = 0.4124564f * r + 0.3575761f * g + 0.1804375f * b;
-        const float Y = 0.2126729f * r + 0.7151522f * g + 0.0721750f * b;
-        const float Z = 0.0193339f * r + 0.1191920f * g + 0.9503041f * b;
-        // Normalizza rispetto al bianco e applica la funzione non lineare f.
-        const float fx = labF(X / Xn), fy = labF(Y / Yn), fz = labF(Z / Zn);
-        // Formule finali di CIELab.
-        img.L[i] = 116.0f * fy - 16.0f;
-        img.a[i] = 500.0f * (fx - fy);
-        img.b[i] = 200.0f * (fy - fz);
+        rgbPixelToLab(lin, rgb + 3 * i, img.L[i], img.a[i], img.b[i]);
     }
     // Restituisce l'immagine in Lab.
     return img;
@@ -347,8 +306,8 @@ SlicResult slicSequential(const ImageLab& img, const SlicParams& p) {
     // ---------------- inizializzazione (passi 1-2) ----------------
     // Istante di partenza della misura del tempo.
     auto t0 = Clock::now();
-    // Passo della griglia S = sqrt(N/K), arrotondato all'intero più vicino e almeno 1.
-    const int S = std::max(1, static_cast<int>(std::lround(std::sqrt(static_cast<double>(N) / p.K))));
+    // Passo della griglia S = sqrt(N/K), arrotondato all'intero più vicino e almeno 1 (funzione condivisa).
+    const int S = gridStep(N, p.K);
     // Crea i semi sulla griglia e li sposta sul gradiente minimo.
     Centers c = initCenters(img, S);
     // Numero di centri (cioè di superpixel).
@@ -378,6 +337,10 @@ SlicResult slicSequential(const ImageLab& img, const SlicParams& p) {
         // All'inizio di ogni iterazione le distanze tornano a "infinito" (valore massimo di un float),
         // perché i centri si sono spostati e le vecchie distanze non valgono più.
         std::fill(dist.begin(), dist.end(), std::numeric_limits<float>::max());
+        // Anche le etichette ripartono da "non assegnato": un pixel che nessuna finestra copre in questa
+        // iterazione resta senza etichetta (nel paper ogni pixel è associato al centro più vicino
+        // "tra quelli la cui area lo comprende"). In pratica tutti i pixel sono coperti.
+        std::fill(res.labels.begin(), res.labels.end(), -1);
         // Per ogni centro k...
         for (size_t k = 0; k < nk; ++k) {
             // ...posizione del centro arrotondata al pixel intero più vicino.

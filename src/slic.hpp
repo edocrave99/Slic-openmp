@@ -85,6 +85,25 @@ ImageLab rgbToLab(const uint8_t* rgb, int width, int height);
 // SLIC sequenziale di riferimento (senza OpenMP e senza SIMD scritto a mano).
 SlicResult slicSequential(const ImageLab& img, const SlicParams& p);
 
+// ---------------------------------------------------------------------------
+// Versione parallela (OpenMP).
+// ---------------------------------------------------------------------------
+
+// Parametri specifici della versione OpenMP. Il numero di thread e lo scheduling si impostano
+// fuori dalla libreria (omp_set_num_threads e omp_set_schedule, vedi main.cpp).
+struct OmpParams {
+    // Lato (in pixel) dei "tile", i blocchi quadrati in cui si divide l'immagine nel passo di
+    // assegnamento: ogni blocco è di un solo thread. 0 = usa il passo S della griglia.
+    int tile = 0;
+};
+
+// Come rgbToLab, ma con i pixel convertiti in parallelo. Il risultato è identico.
+ImageLab rgbToLabOmp(const uint8_t* rgb, int width, int height);
+
+// SLIC parallelo con OpenMP. Produce esattamente le stesse etichette della versione sequenziale,
+// per qualunque numero di thread, scheduling e dimensione dei tile.
+SlicResult slicOmp(const ImageLab& img, const SlicParams& p, const OmpParams& op);
+
 // Calcola le statistiche di connettività di un risultato.
 ConnectivityStats connectivityStats(const SlicResult& r);
 
