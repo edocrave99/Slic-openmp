@@ -244,6 +244,10 @@ int main(int argc, char** argv) {
     // Checksum delle etichette, in esadecimale a 16 cifre: serve per confrontare le versioni.
     std::printf("Checksum etichette: %016llx\n", static_cast<unsigned long long>(labelsChecksum(res)));
 
+    // Codice di uscita del programma: 0 = tutto bene. La verifica lo porta a 2 se il risultato è diverso,
+    // così uno strumento esterno (ctest, uno script) si accorge del fallimento.
+    int exitCode = 0;
+
     // Verifica contro la versione sequenziale (solo per la versione OpenMP).
     if (verify && version == "omp") {
         // Converte di nuovo in Lab con la versione sequenziale e confronta i tre piani, valore per valore.
@@ -264,6 +268,8 @@ int main(int argc, char** argv) {
                     ok ? "OK, risultato identico alla versione sequenziale" : "ATTENZIONE: risultato diverso");
         std::printf("Tempo SLIC: sequenziale %.4f s, OpenMP %.4f s, speedup %.2f (una sola misura: indicativo)\n", tRef,
                     tSlic, tRef / tSlic);
+        // Risultato diverso dalla sequenziale: l'esecuzione termina con un errore.
+        if (!ok) exitCode = 2;
     }
 
     // Output: costruito solo se serve (finestra o salvataggio) e fuori dalla regione cronometrata.
@@ -296,6 +302,6 @@ int main(int argc, char** argv) {
 
     // Libera la memoria allocata da stb per l'immagine.
     stbi_image_free(data);
-    // 0 = esecuzione terminata correttamente.
-    return 0;
+    // 0 = esecuzione terminata correttamente; 2 = la verifica ha trovato differenze.
+    return exitCode;
 }

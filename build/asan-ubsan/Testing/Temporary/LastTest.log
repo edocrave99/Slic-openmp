@@ -1,0 +1,924 @@
+Start testing: Dec 18 23:10 CET
+----------------------------------------------------------
+1/38 Testing: seq
+1/38 Test: seq
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"seq" start time: Dec 18 23:10 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: seq
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.2413 | SLIC totale 6.3758 (init 0.0004, assegnamento 4.4138, update 1.0454, connettivita' 0.8817)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+<end of output>
+Test time =   7.50 sec
+----------------------------------------------------------
+Test Passed.
+"seq" end time: Dec 18 23:11 CET
+"seq" time elapsed: 00:00:07
+----------------------------------------------------------
+
+2/38 Testing: scaling_t1
+2/38 Test: scaling_t1
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "1" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t1" start time: Dec 18 23:11 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 1 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.2631 | SLIC totale 5.5353 (init 0.0005, assegnamento 3.0204, update 1.6070, connettivita' 0.8911)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4020 s, OpenMP 5.5353 s, speedup 1.16 (una sola misura: indicativo)
+<end of output>
+Test time =  13.39 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t1" end time: Dec 18 23:11 CET
+"scaling_t1" time elapsed: 00:00:13
+----------------------------------------------------------
+
+3/38 Testing: scaling_t2
+3/38 Test: scaling_t2
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "2" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t2" start time: Dec 18 23:11 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 2 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.1615 | SLIC totale 3.4128 (init 0.0004, assegnamento 1.5931, update 0.9221, connettivita' 0.8821)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4459 s, OpenMP 3.4128 s, speedup 1.89 (una sola misura: indicativo)
+<end of output>
+Test time =  11.19 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t2" end time: Dec 18 23:11 CET
+"scaling_t2" time elapsed: 00:00:11
+----------------------------------------------------------
+
+4/38 Testing: scaling_t4
+4/38 Test: scaling_t4
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "4" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t4" start time: Dec 18 23:11 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 4 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.1121 | SLIC totale 2.3313 (init 0.0004, assegnamento 0.8747, update 0.5402, connettivita' 0.8989)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.3719 s, OpenMP 2.3313 s, speedup 2.73 (una sola misura: indicativo)
+<end of output>
+Test time =  10.01 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t4" end time: Dec 18 23:11 CET
+"scaling_t4" time elapsed: 00:00:10
+----------------------------------------------------------
+
+5/38 Testing: scaling_t5
+5/38 Test: scaling_t5
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "5" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t5" start time: Dec 18 23:11 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 5 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0999 | SLIC totale 2.0652 (init 0.0005, assegnamento 0.7121, update 0.4499, connettivita' 0.8881)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4242 s, OpenMP 2.0652 s, speedup 3.11 (una sola misura: indicativo)
+<end of output>
+Test time =   9.77 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t5" end time: Dec 18 23:11 CET
+"scaling_t5" time elapsed: 00:00:09
+----------------------------------------------------------
+
+6/38 Testing: scaling_t8
+6/38 Test: scaling_t8
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "8" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t8" start time: Dec 18 23:11 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 8 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0898 | SLIC totale 1.7683 (init 0.0005, assegnamento 0.5205, update 0.3308, connettivita' 0.9019)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.3583 s, OpenMP 1.7683 s, speedup 3.60 (una sola misura: indicativo)
+<end of output>
+Test time =   9.41 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t8" end time: Dec 18 23:11 CET
+"scaling_t8" time elapsed: 00:00:09
+----------------------------------------------------------
+
+7/38 Testing: scaling_t10
+7/38 Test: scaling_t10
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "10" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t10" start time: Dec 18 23:11 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 10 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0837 | SLIC totale 1.6365 (init 0.0005, assegnamento 0.4352, update 0.2945, connettivita' 0.8906)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4265 s, OpenMP 1.6365 s, speedup 3.93 (una sola misura: indicativo)
+<end of output>
+Test time =   9.32 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t10" end time: Dec 18 23:12 CET
+"scaling_t10" time elapsed: 00:00:09
+----------------------------------------------------------
+
+8/38 Testing: scaling_t15
+8/38 Test: scaling_t15
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t15" start time: Dec 18 23:12 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0769 | SLIC totale 1.4623 (init 0.0005, assegnamento 0.3263, update 0.2257, connettivita' 0.8943)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.3863 s, OpenMP 1.4623 s, speedup 4.37 (una sola misura: indicativo)
+<end of output>
+Test time =   9.12 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t15" end time: Dec 18 23:12 CET
+"scaling_t15" time elapsed: 00:00:09
+----------------------------------------------------------
+
+9/38 Testing: scaling_t16
+9/38 Test: scaling_t16
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "16" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t16" start time: Dec 18 23:12 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 16 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0785 | SLIC totale 1.5135 (init 0.0005, assegnamento 0.3588, update 0.2474, connettivita' 0.8917)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.3769 s, OpenMP 1.5135 s, speedup 4.21 (una sola misura: indicativo)
+<end of output>
+Test time =   9.14 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t16" end time: Dec 18 23:12 CET
+"scaling_t16" time elapsed: 00:00:09
+----------------------------------------------------------
+
+10/38 Testing: scaling_t30
+10/38 Test: scaling_t30
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "30" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"scaling_t30" start time: Dec 18 23:12 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 30 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0776 | SLIC totale 1.4714 (init 0.0005, assegnamento 0.3356, update 0.2215, connettivita' 0.8982)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.3711 s, OpenMP 1.4714 s, speedup 4.33 (una sola misura: indicativo)
+<end of output>
+Test time =   9.10 sec
+----------------------------------------------------------
+Test Passed.
+"scaling_t30" end time: Dec 18 23:12 CET
+"scaling_t30" time elapsed: 00:00:09
+----------------------------------------------------------
+
+11/38 Testing: sched_static_c0
+11/38 Test: sched_static_c0
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "static" "--chunk" "0" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_static_c0" start time: Dec 18 23:12 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0769 | SLIC totale 1.4696 (init 0.0005, assegnamento 0.3261, update 0.2257, connettivita' 0.9021)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4212 s, OpenMP 1.4696 s, speedup 4.37 (una sola misura: indicativo)
+<end of output>
+Test time =   9.16 sec
+----------------------------------------------------------
+Test Passed.
+"sched_static_c0" end time: Dec 18 23:12 CET
+"sched_static_c0" time elapsed: 00:00:09
+----------------------------------------------------------
+
+12/38 Testing: sched_static_c1
+12/38 Test: sched_static_c1
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "static" "--chunk" "1" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_static_c1" start time: Dec 18 23:12 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 1) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0775 | SLIC totale 1.4552 (init 0.0005, assegnamento 0.3362, update 0.2047, connettivita' 0.8980)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4357 s, OpenMP 1.4552 s, speedup 4.42 (una sola misura: indicativo)
+<end of output>
+Test time =   9.15 sec
+----------------------------------------------------------
+Test Passed.
+"sched_static_c1" end time: Dec 18 23:12 CET
+"sched_static_c1" time elapsed: 00:00:09
+----------------------------------------------------------
+
+13/38 Testing: sched_static_c4
+13/38 Test: sched_static_c4
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "static" "--chunk" "4" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_static_c4" start time: Dec 18 23:12 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 4) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0772 | SLIC totale 1.4468 (init 0.0005, assegnamento 0.3246, update 0.2024, connettivita' 0.9038)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4776 s, OpenMP 1.4468 s, speedup 4.48 (una sola misura: indicativo)
+<end of output>
+Test time =   9.19 sec
+----------------------------------------------------------
+Test Passed.
+"sched_static_c4" end time: Dec 18 23:12 CET
+"sched_static_c4" time elapsed: 00:00:09
+----------------------------------------------------------
+
+14/38 Testing: sched_static_c16
+14/38 Test: sched_static_c16
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "static" "--chunk" "16" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_static_c16" start time: Dec 18 23:12 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 16) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0766 | SLIC totale 1.4700 (init 0.0005, assegnamento 0.3311, update 0.2143, connettivita' 0.9079)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4656 s, OpenMP 1.4700 s, speedup 4.40 (una sola misura: indicativo)
+<end of output>
+Test time =   9.21 sec
+----------------------------------------------------------
+Test Passed.
+"sched_static_c16" end time: Dec 18 23:13 CET
+"sched_static_c16" time elapsed: 00:00:09
+----------------------------------------------------------
+
+15/38 Testing: sched_static_c64
+15/38 Test: sched_static_c64
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "static" "--chunk" "64" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_static_c64" start time: Dec 18 23:13 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 64) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0772 | SLIC totale 1.5214 (init 0.0005, assegnamento 0.3701, update 0.2253, connettivita' 0.9102)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4660 s, OpenMP 1.5214 s, speedup 4.25 (una sola misura: indicativo)
+<end of output>
+Test time =   9.26 sec
+----------------------------------------------------------
+Test Passed.
+"sched_static_c64" end time: Dec 18 23:13 CET
+"sched_static_c64" time elapsed: 00:00:09
+----------------------------------------------------------
+
+16/38 Testing: sched_dynamic_c0
+16/38 Test: sched_dynamic_c0
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "dynamic" "--chunk" "0" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_dynamic_c0" start time: Dec 18 23:13 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: dynamic (chunk 1) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0773 | SLIC totale 1.3997 (init 0.0005, assegnamento 0.3106, update 0.1598, connettivita' 0.9110)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5306 s, OpenMP 1.3997 s, speedup 4.67 (una sola misura: indicativo)
+<end of output>
+Test time =   9.20 sec
+----------------------------------------------------------
+Test Passed.
+"sched_dynamic_c0" end time: Dec 18 23:13 CET
+"sched_dynamic_c0" time elapsed: 00:00:09
+----------------------------------------------------------
+
+17/38 Testing: sched_dynamic_c1
+17/38 Test: sched_dynamic_c1
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "dynamic" "--chunk" "1" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_dynamic_c1" start time: Dec 18 23:13 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: dynamic (chunk 1) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0772 | SLIC totale 1.4050 (init 0.0005, assegnamento 0.3125, update 0.1595, connettivita' 0.9160)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4750 s, OpenMP 1.4050 s, speedup 4.61 (una sola misura: indicativo)
+<end of output>
+Test time =   9.15 sec
+----------------------------------------------------------
+Test Passed.
+"sched_dynamic_c1" end time: Dec 18 23:13 CET
+"sched_dynamic_c1" time elapsed: 00:00:09
+----------------------------------------------------------
+
+18/38 Testing: sched_dynamic_c4
+18/38 Test: sched_dynamic_c4
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "dynamic" "--chunk" "4" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_dynamic_c4" start time: Dec 18 23:13 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: dynamic (chunk 4) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0774 | SLIC totale 1.4023 (init 0.0005, assegnamento 0.2953, update 0.1734, connettivita' 0.9171)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4779 s, OpenMP 1.4023 s, speedup 4.62 (una sola misura: indicativo)
+<end of output>
+Test time =   9.15 sec
+----------------------------------------------------------
+Test Passed.
+"sched_dynamic_c4" end time: Dec 18 23:13 CET
+"sched_dynamic_c4" time elapsed: 00:00:09
+----------------------------------------------------------
+
+19/38 Testing: sched_dynamic_c16
+19/38 Test: sched_dynamic_c16
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "dynamic" "--chunk" "16" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_dynamic_c16" start time: Dec 18 23:13 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: dynamic (chunk 16) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0779 | SLIC totale 1.4399 (init 0.0005, assegnamento 0.3061, update 0.2025, connettivita' 0.9148)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5169 s, OpenMP 1.4399 s, speedup 4.53 (una sola misura: indicativo)
+<end of output>
+Test time =   9.23 sec
+----------------------------------------------------------
+Test Passed.
+"sched_dynamic_c16" end time: Dec 18 23:13 CET
+"sched_dynamic_c16" time elapsed: 00:00:09
+----------------------------------------------------------
+
+20/38 Testing: sched_dynamic_c64
+20/38 Test: sched_dynamic_c64
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "dynamic" "--chunk" "64" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_dynamic_c64" start time: Dec 18 23:13 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: dynamic (chunk 64) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0768 | SLIC totale 1.5041 (init 0.0005, assegnamento 0.3473, update 0.2262, connettivita' 0.9141)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5337 s, OpenMP 1.5041 s, speedup 4.34 (una sola misura: indicativo)
+<end of output>
+Test time =   9.32 sec
+----------------------------------------------------------
+Test Passed.
+"sched_dynamic_c64" end time: Dec 18 23:14 CET
+"sched_dynamic_c64" time elapsed: 00:00:09
+----------------------------------------------------------
+
+21/38 Testing: sched_guided_c0
+21/38 Test: sched_guided_c0
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "guided" "--chunk" "0" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_guided_c0" start time: Dec 18 23:14 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: guided (chunk 1) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0766 | SLIC totale 1.3976 (init 0.0005, assegnamento 0.2886, update 0.1808, connettivita' 0.9121)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5551 s, OpenMP 1.3976 s, speedup 4.69 (una sola misura: indicativo)
+<end of output>
+Test time =   9.22 sec
+----------------------------------------------------------
+Test Passed.
+"sched_guided_c0" end time: Dec 18 23:14 CET
+"sched_guided_c0" time elapsed: 00:00:09
+----------------------------------------------------------
+
+22/38 Testing: sched_guided_c1
+22/38 Test: sched_guided_c1
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "guided" "--chunk" "1" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_guided_c1" start time: Dec 18 23:14 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: guided (chunk 1) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0871 | SLIC totale 1.4061 (init 0.0005, assegnamento 0.2877, update 0.1837, connettivita' 0.9183)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5764 s, OpenMP 1.4061 s, speedup 4.68 (una sola misura: indicativo)
+<end of output>
+Test time =   9.28 sec
+----------------------------------------------------------
+Test Passed.
+"sched_guided_c1" end time: Dec 18 23:14 CET
+"sched_guided_c1" time elapsed: 00:00:09
+----------------------------------------------------------
+
+23/38 Testing: sched_guided_c4
+23/38 Test: sched_guided_c4
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "guided" "--chunk" "4" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_guided_c4" start time: Dec 18 23:14 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: guided (chunk 4) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0771 | SLIC totale 1.4127 (init 0.0005, assegnamento 0.2915, update 0.1831, connettivita' 0.9206)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5555 s, OpenMP 1.4127 s, speedup 4.64 (una sola misura: indicativo)
+<end of output>
+Test time =   9.25 sec
+----------------------------------------------------------
+Test Passed.
+"sched_guided_c4" end time: Dec 18 23:14 CET
+"sched_guided_c4" time elapsed: 00:00:09
+----------------------------------------------------------
+
+24/38 Testing: sched_guided_c16
+24/38 Test: sched_guided_c16
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "guided" "--chunk" "16" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_guided_c16" start time: Dec 18 23:14 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: guided (chunk 16) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0771 | SLIC totale 1.4392 (init 0.0005, assegnamento 0.3055, update 0.1972, connettivita' 0.9201)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5614 s, OpenMP 1.4392 s, speedup 4.56 (una sola misura: indicativo)
+<end of output>
+Test time =   9.28 sec
+----------------------------------------------------------
+Test Passed.
+"sched_guided_c16" end time: Dec 18 23:14 CET
+"sched_guided_c16" time elapsed: 00:00:09
+----------------------------------------------------------
+
+25/38 Testing: sched_guided_c64
+25/38 Test: sched_guided_c64
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "guided" "--chunk" "64" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_guided_c64" start time: Dec 18 23:14 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: guided (chunk 64) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0776 | SLIC totale 1.5302 (init 0.0005, assegnamento 0.3712, update 0.2255, connettivita' 0.9172)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.6343 s, OpenMP 1.5302 s, speedup 4.34 (una sola misura: indicativo)
+<end of output>
+Test time =   9.45 sec
+----------------------------------------------------------
+Test Passed.
+"sched_guided_c64" end time: Dec 18 23:14 CET
+"sched_guided_c64" time elapsed: 00:00:09
+----------------------------------------------------------
+
+26/38 Testing: sched_auto
+26/38 Test: sched_auto
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--schedule" "auto" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"sched_auto" start time: Dec 18 23:14 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: auto (chunk 1) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0775 | SLIC totale 1.4115 (init 0.0005, assegnamento 0.2883, update 0.1806, connettivita' 0.9252)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5996 s, OpenMP 1.4115 s, speedup 4.68 (una sola misura: indicativo)
+<end of output>
+Test time =   9.29 sec
+----------------------------------------------------------
+Test Passed.
+"sched_auto" end time: Dec 18 23:14 CET
+"sched_auto" time elapsed: 00:00:09
+----------------------------------------------------------
+
+27/38 Testing: tile_8
+27/38 Test: tile_8
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--tile" "8" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"tile_8" start time: Dec 18 23:14 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 8
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0777 | SLIC totale 1.5657 (init 0.0005, assegnamento 0.3941, update 0.2274, connettivita' 0.9269)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5924 s, OpenMP 1.5657 s, speedup 4.21 (una sola misura: indicativo)
+<end of output>
+Test time =   9.44 sec
+----------------------------------------------------------
+Test Passed.
+"tile_8" end time: Dec 18 23:15 CET
+"tile_8" time elapsed: 00:00:09
+----------------------------------------------------------
+
+28/38 Testing: tile_16
+28/38 Test: tile_16
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--tile" "16" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"tile_16" start time: Dec 18 23:15 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 16
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0766 | SLIC totale 1.5080 (init 0.0005, assegnamento 0.3421, update 0.2252, connettivita' 0.9229)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5932 s, OpenMP 1.5080 s, speedup 4.37 (una sola misura: indicativo)
+<end of output>
+Test time =   9.38 sec
+----------------------------------------------------------
+Test Passed.
+"tile_16" end time: Dec 18 23:15 CET
+"tile_16" time elapsed: 00:00:09
+----------------------------------------------------------
+
+29/38 Testing: tile_33
+29/38 Test: tile_33
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--tile" "33" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"tile_33" start time: Dec 18 23:15 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 33
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0774 | SLIC totale 1.4953 (init 0.0005, assegnamento 0.3273, update 0.2271, connettivita' 0.9242)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.5998 s, OpenMP 1.4953 s, speedup 4.41 (una sola misura: indicativo)
+<end of output>
+Test time =   9.39 sec
+----------------------------------------------------------
+Test Passed.
+"tile_33" end time: Dec 18 23:15 CET
+"tile_33" time elapsed: 00:00:09
+----------------------------------------------------------
+
+30/38 Testing: tile_64
+30/38 Test: tile_64
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--tile" "64" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"tile_64" start time: Dec 18 23:15 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 64
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0772 | SLIC totale 1.4929 (init 0.0005, assegnamento 0.3233, update 0.2262, connettivita' 0.9262)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.6770 s, OpenMP 1.4929 s, speedup 4.47 (una sola misura: indicativo)
+<end of output>
+Test time =   9.46 sec
+----------------------------------------------------------
+Test Passed.
+"tile_64" end time: Dec 18 23:15 CET
+"tile_64" time elapsed: 00:00:09
+----------------------------------------------------------
+
+31/38 Testing: tile_128
+31/38 Test: tile_128
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--tile" "128" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"tile_128" start time: Dec 18 23:15 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 128
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0769 | SLIC totale 1.4966 (init 0.0005, assegnamento 0.3220, update 0.2243, connettivita' 0.9318)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.6387 s, OpenMP 1.4966 s, speedup 4.44 (una sola misura: indicativo)
+<end of output>
+Test time =   9.44 sec
+----------------------------------------------------------
+Test Passed.
+"tile_128" end time: Dec 18 23:15 CET
+"tile_128" time elapsed: 00:00:09
+----------------------------------------------------------
+
+32/38 Testing: tile_0
+32/38 Test: tile_0
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "10" "--threads" "15" "--tile" "0" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"tile_0" start time: Dec 18 23:15 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0
+Tempi [s]: conversione Lab 0.0773 | SLIC totale 1.4989 (init 0.0005, assegnamento 0.3278, update 0.2267, connettivita' 0.9267)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 642c3c100d7e07fe
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.6423 s, OpenMP 1.4989 s, speedup 4.43 (una sola misura: indicativo)
+<end of output>
+Test time =   9.44 sec
+----------------------------------------------------------
+Test Passed.
+"tile_0" end time: Dec 18 23:15 CET
+"tile_0" time elapsed: 00:00:09
+----------------------------------------------------------
+
+33/38 Testing: param_K100
+33/38 Test: param_K100
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "100" "10" "10" "--threads" "15" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"param_K100" start time: Dec 18 23:15 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=100, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 412
+Passo griglia S=412, superpixel: 99
+Residuo E per iterazione: 10897.4 5239.3 3615.7 2461.0 1938.6 1615.7 1439.0 1282.1 1211.8 1190.4
+Tempi [s]: conversione Lab 0.0771 | SLIC totale 1.4586 (init 0.0001, assegnamento 0.3824, update 0.1742, connettivita' 0.8839)
+Componenti connesse: 99, etichette usate: 99 (tutti i superpixel sono connessi)
+Checksum etichette: a582c567934f9769
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4447 s, OpenMP 1.4586 s, speedup 4.42 (una sola misura: indicativo)
+<end of output>
+Test time =   9.20 sec
+----------------------------------------------------------
+Test Passed.
+"param_K100" end time: Dec 18 23:16 CET
+"param_K100" time elapsed: 00:00:09
+----------------------------------------------------------
+
+34/38 Testing: param_K5000
+34/38 Test: param_K5000
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "5000" "10" "10" "--threads" "15" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"param_K5000" start time: Dec 18 23:16 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=5000, m=10.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 58
+Passo griglia S=58, superpixel: 5056
+Residuo E per iterazione: 99837.3 42043.9 28775.3 22334.7 18001.3 15057.5 12969.2 11542.4 10322.1 9326.9
+Tempi [s]: conversione Lab 0.0776 | SLIC totale 1.5476 (init 0.0022, assegnamento 0.3403, update 0.1952, connettivita' 0.9917)
+Componenti connesse: 5056, etichette usate: 5056 (tutti i superpixel sono connessi)
+Checksum etichette: 059b79016da29144
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.8726 s, OpenMP 1.5476 s, speedup 4.44 (una sola misura: indicativo)
+<end of output>
+Test time =   9.74 sec
+----------------------------------------------------------
+Test Passed.
+"param_K5000" end time: Dec 18 23:16 CET
+"param_K5000" time elapsed: 00:00:09
+----------------------------------------------------------
+
+35/38 Testing: param_m1
+35/38 Test: param_m1
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "1" "10" "--threads" "15" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"param_m1" start time: Dec 18 23:16 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=1.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 41362.9 19761.8 13912.5 10688.5 8842.8 7759.5 7045.3 6432.9 5845.3 5378.0
+Tempi [s]: conversione Lab 0.0780 | SLIC totale 1.5935 (init 0.0005, assegnamento 0.3335, update 0.2378, connettivita' 1.0048)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 1480885fd6531ab2
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.7737 s, OpenMP 1.5935 s, speedup 4.25 (una sola misura: indicativo)
+<end of output>
+Test time =   9.67 sec
+----------------------------------------------------------
+Test Passed.
+"param_m1" end time: Dec 18 23:16 CET
+"param_m1" time elapsed: 00:00:09
+----------------------------------------------------------
+
+36/38 Testing: param_m20
+36/38 Test: param_m20
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "20" "10" "--threads" "15" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"param_m20" start time: Dec 18 23:16 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=20.0, iterazioni=10
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 31627.9 13564.7 9554.3 7287.4 5882.9 4998.1 4291.8 3745.1 3331.5 3000.5
+Tempi [s]: conversione Lab 0.0775 | SLIC totale 1.4022 (init 0.0005, assegnamento 0.3211, update 0.2124, connettivita' 0.8523)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: a2fdada037c4283f
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 6.4983 s, OpenMP 1.4022 s, speedup 4.63 (una sola misura: indicativo)
+<end of output>
+Test time =   9.18 sec
+----------------------------------------------------------
+Test Passed.
+"param_m20" end time: Dec 18 23:16 CET
+"param_m20" time elapsed: 00:00:09
+----------------------------------------------------------
+
+37/38 Testing: param_it1
+37/38 Test: param_it1
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "1" "--threads" "15" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"param_it1" start time: Dec 18 23:16 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=1
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3
+Tempi [s]: conversione Lab 0.0777 | SLIC totale 1.0163 (init 0.0005, assegnamento 0.0348, update 0.0227, connettivita' 0.9410)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: 3f40ae0162f03aba
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 1.5570 s, OpenMP 1.0163 s, speedup 1.53 (una sola misura: indicativo)
+<end of output>
+Test time =   3.87 sec
+----------------------------------------------------------
+Test Passed.
+"param_it1" end time: Dec 18 23:16 CET
+"param_it1" time elapsed: 00:00:03
+----------------------------------------------------------
+
+38/38 Testing: param_it30
+38/38 Test: param_it30
+Command: "/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/slic" "esempio.jpg" "1000" "10" "30" "--threads" "15" "--version" "omp" "--verify"
+Directory: /Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan
+"param_it30" start time: Dec 18 23:16 CET
+Output:
+----------------------------------------------------------
+Immagine /Users/kraven/CLionProjects/slic-openmp/images/esempio.jpg (3686x4608, 16985088 pixel), K=1000, m=10.0, iterazioni=30
+Versione: omp | thread: 15 | schedule: static (chunk 0) | tile: 130
+Passo griglia S=130, superpixel: 980
+Residuo E per iterazione: 35095.3 16153.4 11334.9 8643.8 7128.3 6077.4 5298.4 4618.5 4113.4 3751.0 3520.4 3336.3 3156.1 3002.5 2853.3 2712.4 2579.8 2448.3 2348.3 2297.9 2233.0 2158.1 2095.9 2014.3 1922.7 1817.6 1702.9 1597.3 1534.9 1456.9
+Tempi [s]: conversione Lab 0.0779 | SLIC totale 2.6207 (init 0.0005, assegnamento 0.9885, update 0.6890, connettivita' 0.9247)
+Componenti connesse: 980, etichette usate: 980 (tutti i superpixel sono connessi)
+Checksum etichette: cb19e35b66107e7e
+Verifica: conversione Lab identica | etichette diverse: 0 su 16985088 | residui identici -> OK, risultato identico alla versione sequenziale
+Tempo SLIC: sequenziale 17.9937 s, OpenMP 2.6207 s, speedup 6.87 (una sola misura: indicativo)
+<end of output>
+Test time =  21.91 sec
+----------------------------------------------------------
+Test Passed.
+"param_it30" end time: Dec 18 23:16 CET
+"param_it30" time elapsed: 00:00:21
+----------------------------------------------------------
+
+End testing: Dec 18 23:16 CET
+
+baseline =   7.50 sec*proc
+
+params =  63.57 sec*proc
+
+scaling =  90.44 sec*proc
+
+schedule = 147.79 sec*proc
+
+tile =  56.55 sec*proc
+

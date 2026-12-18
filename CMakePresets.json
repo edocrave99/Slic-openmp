@@ -1,0 +1,34 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "release",
+      "displayName": "Release (misure dei tempi)",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "asan-ubsan",
+      "displayName": "AddressSanitizer + UBSan (verifica)",
+      "binaryDir": "${sourceDir}/build/asan-ubsan",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "SANITIZE": "address,undefined" }
+    },
+    {
+      "name": "tsan-clang",
+      "displayName": "ThreadSanitizer con clang + Archer (verifica, su Linux)",
+      "binaryDir": "${sourceDir}/build/tsan-clang",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "SANITIZE": "thread", "CMAKE_CXX_COMPILER": "clang++" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release" },
+    { "name": "asan-ubsan", "configurePreset": "asan-ubsan" },
+    { "name": "tsan-clang", "configurePreset": "tsan-clang" }
+  ],
+  "testPresets": [
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    { "name": "asan-ubsan", "configurePreset": "asan-ubsan", "output": { "outputOnFailure": true } },
+    { "name": "tsan-clang", "configurePreset": "tsan-clang", "output": { "outputOnFailure": true } }
+  ]
+}

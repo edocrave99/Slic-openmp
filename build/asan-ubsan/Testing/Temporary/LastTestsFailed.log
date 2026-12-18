@@ -1,0 +1,4 @@
+1:seq
+2:omp_1_thread
+3:omp_4_thread
+4:omp_dynamic_tile8

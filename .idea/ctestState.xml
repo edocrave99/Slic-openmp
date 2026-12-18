@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CidrCTestProjectState">
+    <ctestState>
+      <lineNumber testId="path:CMakeLists.txt test:omp_1_thread" value="118" />
+      <lineNumber testId="path:CMakeLists.txt test:omp_4_auto" value="128" />
+      <lineNumber testId="path:CMakeLists.txt test:omp_4_thread" value="120" />
+      <lineNumber testId="path:CMakeLists.txt test:omp_8_guided_tile33" value="126" />
+      <lineNumber testId="path:CMakeLists.txt test:omp_default_threads" value="124" />
+      <lineNumber testId="path:CMakeLists.txt test:omp_dynamic_tile8" value="122" />
+    </ctestState>
+  </component>
+</project>

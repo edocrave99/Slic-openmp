@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/kraven/CLionProjects/slic-openmp/build/asan-ubsan/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

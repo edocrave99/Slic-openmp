@@ -1,0 +1,1 @@
+/usr/bin/c++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names -fsanitize=address,undefined CMakeFiles/slic.dir/src/main.cpp.o CMakeFiles/slic.dir/src/slic.cpp.o CMakeFiles/slic.dir/src/slic_omp.cpp.o CMakeFiles/slic.dir/src/viewer.cpp.o -o slic  -Wl,-rpath,/opt/homebrew/lib /opt/homebrew/lib/libSDL2-2.0.0.dylib /opt/homebrew/opt/libomp/lib/libomp.dylib
